@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Pro - Premium Business Template Collection</title>
+    <meta name="description" content="Professional, modern, and responsive business template collection with 12+ pages, 50+ components, and advanced features.">
+    <meta name="keywords" content="premium template, business website, responsive design, tailwind css, web template">
+    <meta name="author" content="Nexus Pro">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        secondary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                },
+            },
+        };
+    </script>
+</head>
+<body x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }" x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val)); AOS.init();" x-bind:class="{ 'dark': darkMode }" class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased">
+
+    <!-- Navigation -->
+    <header x-data="{ mobileMenuOpen: false }" class="bg-white/90 dark:bg-gray-900/90 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200 dark:border-gray-700">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">N</span>
+                </div>
+                <span class="text-2xl font-bold font-display text-gray-900 dark:text-white">Nexus Pro</span>
+            </div>
+            
+            <div class="hidden lg:flex space-x-8 items-center">
+                <a href="index.html" class="text-primary-600 font-semibold">Home</a>
+                <a href="about.html" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition font-medium">About</a>
+                <a href="pages/services.html" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition font-medium">Services</a>
+                <a href="pages/portfolio.html" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition font-medium">Portfolio</a>
+                <a href="pages/contact.html" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button @click="darkMode = !darkMode" title="Toggle dark mode" class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                    <svg x-show="!darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg x-show="darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+                <a href="#download" class="hidden lg:inline-flex bg-gradient-to-r from-primary-600 to-primary-700 text-white px-6 py-2.5 rounded-lg font-semibold hover:from-primary-700 hover:to-primary-800 transition-all shadow-lg hover:shadow-xl transform hover:scale-105">
+                    Download Now
+                </a>
+                <button @click="mobileMenuOpen = !mobileMenuOpen" title="Toggle mobile menu" class="lg:hidden p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path :class="{'hidden': mobileMenuOpen, 'inline-block': !mobileMenuOpen }" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        <path :class="{'hidden': !mobileMenuOpen, 'inline-block': mobileMenuOpen }" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 transform -translate-y-2" x-transition:enter-end="opacity-100 transform translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 transform translate-y-0" x-transition:leave-end="opacity-0 transform -translate-y-2" @click.away="mobileMenuOpen = false" class="lg:hidden absolute top-full left-0 w-full bg-white dark:bg-gray-900 shadow-xl border-b border-gray-200 dark:border-gray-700 py-4">
+            <div class="container mx-auto px-6 space-y-3">
+                <a href="index.html" class="block text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition font-medium">Home</a>
+                <a href="about.html" class="block text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition font-medium">About</a>
+                <a href="pages/services.html" class="block text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition font-medium">Services</a>
+                <a href="pages/portfolio.html" class="block text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition font-medium">Portfolio</a>
+                <a href="pages/contact.html" class="block text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition font-medium">Contact</a>
+                <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
+                    <a href="#download" class="block w-full bg-gradient-to-r from-primary-600 to-primary-700 text-white px-6 py-3 rounded-lg font-semibold text-center hover:from-primary-700 hover:to-primary-800 transition-all">
+                        Download Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-primary-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 pt-20 pb-32">
+            <!-- Background Elements -->
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="absolute -top-40 -right-32 w-80 h-80 bg-primary-200 dark:bg-primary-900 rounded-full opacity-20 blur-3xl"></div>
+                <div class="absolute -bottom-40 -left-32 w-80 h-80 bg-secondary-200 dark:bg-secondary-900 rounded-full opacity-20 blur-3xl"></div>
+            </div>
+            
+            <div class="relative container mx-auto px-6 text-center">
+                <div data-aos="fade-up" data-aos-delay="100" class="inline-flex items-center bg-gradient-to-r from-primary-100 to-primary-200 dark:from-primary-900 dark:to-primary-800 text-primary-800 dark:text-primary-200 px-6 py-2 rounded-full text-sm font-semibold mb-8 border border-primary-200 dark:border-primary-700">
+                    <span class="w-2 h-2 bg-primary-500 rounded-full mr-2 animate-pulse"></span>
+                    Now Available - 50+ Premium Components
+                </div>
+                
+                <h1 data-aos="fade-up" data-aos-delay="200" class="text-4xl md:text-6xl lg:text-7xl font-bold font-display text-gray-900 dark:text-white leading-tight mb-8">
+                    Build <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-primary-700">Premium</span><br>
+                    Websites in <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary-600 to-secondary-700">Minutes</span>
+                </h1>
+                
+                <p data-aos="fade-up" data-aos-delay="300" class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed">
+                    Professional website template collection with 12+ unique pages, 50+ reusable components, and advanced features. Perfect for agencies, startups, and businesses.
+                </p>
+                
+                <div data-aos="fade-up" data-aos-delay="400" class="flex flex-col sm:flex-row justify-center gap-4 mb-16">
+                    <a href="#download" class="bg-gradient-to-r from-primary-600 to-primary-700 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:from-primary-700 hover:to-primary-800 transition-all shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Download Template - $149
+                    </a>
+                    <a href="#demo" class="bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 px-8 py-4 rounded-xl text-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-all shadow-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1.586a1 1 0 01.707.293l2.414 2.414a1 1 0 00.707.293H15M9 10V9a2 2 0 012-2h2a2 2 0 012 2v1m-6 0V9a2 2 0 012-2h2a2 2 0 012 2v1"></path>
+                        </svg>
+                        Live Demo
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div data-aos="fade-up" data-aos-delay="500" class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-primary-600 dark:text-primary-400 mb-2">12+</div>
+                        <div class="text-gray-600 dark:text-gray-400 font-medium">Pages</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-primary-600 dark:text-primary-400 mb-2">50+</div>
+                        <div class="text-gray-600 dark:text-gray-400 font-medium">Components</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-primary-600 dark:text-primary-400 mb-2">100%</div>
+                        <div class="text-gray-600 dark:text-gray-400 font-medium">Responsive</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-primary-600 dark:text-primary-400 mb-2">A11y</div>
+                        <div class="text-gray-600 dark:text-gray-400 font-medium">Accessible</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-24 bg-white dark:bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 data-aos="fade-up" class="text-3xl md:text-5xl font-bold font-display text-gray-900 dark:text-white mb-6">
+                        Everything You Need to <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-primary-700">Succeed</span>
+                    </h2>
+                    <p data-aos="fade-up" data-aos-delay="100" class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                        Built with modern technologies and best practices to ensure your website performs exceptionally.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+                    <div data-aos="fade-up" data-aos-delay="100" class="group bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-850 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:border-primary-200 dark:hover:border-primary-700">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Lightning Fast</h3>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">Optimized for 95+ Google PageSpeed scores with modern image formats, lazy loading, and efficient code.</p>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="200" class="group bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-850 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:border-primary-200 dark:hover:border-primary-700">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">SEO Optimized</h3>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">Built with semantic HTML, structured data, and SEO best practices to rank higher in search results.</p>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="300" class="group bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-850 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:border-primary-200 dark:hover:border-primary-700">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Fully Accessible</h3>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">WCAG 2.1 AA compliant with keyboard navigation, screen reader support, and proper ARIA labels.</p>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="400" class="group bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-850 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:border-primary-200 dark:hover:border-primary-700">
+                        <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Easy Customization</h3>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">Change colors, fonts, and layouts with simple CSS variables. No build process required.</p>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="500" class="group bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-850 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:border-primary-200 dark:hover:border-primary-700">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Mobile First</h3>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">Designed mobile-first and fully responsive across all devices and screen sizes.</p>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="600" class="group bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-850 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:border-primary-200 dark:hover:border-primary-700">
+                        <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Modern Tech Stack</h3>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">Built with Tailwind CSS, Alpine.js, and modern JavaScript for superior performance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pages Showcase Section -->
+        <section id="pages" class="py-24 bg-gray-50 dark:bg-gray-800">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 data-aos="fade-up" class="text-3xl md:text-5xl font-bold font-display text-gray-900 dark:text-white mb-6">
+                        Complete Page <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-primary-700">Collection</span>
+                    </h2>
+                    <p data-aos="fade-up" data-aos-delay="100" class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                        12+ professionally designed pages ready to use for any business type.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div data-aos="fade-up" data-aos-delay="100" class="group relative bg-white dark:bg-gray-900 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-gray-700">
+                        <div class="aspect-w-16 aspect-h-10 bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900 dark:to-primary-800 p-6">
+                            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md h-full flex items-center justify-center">
+                                <span class="text-lg font-semibold text-gray-600 dark:text-gray-300">Homepage</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Landing Page</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Modern hero section with features and CTA</p>
+                        </div>
+                        <div class="absolute inset-0 bg-primary-600 bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300 rounded-xl"></div>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="200" class="group relative bg-white dark:bg-gray-900 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-gray-700">
+                        <div class="aspect-w-16 aspect-h-10 bg-gradient-to-br from-green-100 to-green-200 dark:from-green-900 dark:to-green-800 p-6">
+                            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md h-full flex items-center justify-center">
+                                <span class="text-lg font-semibold text-gray-600 dark:text-gray-300">About Us</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">About Page</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Company story, team, and values</p>
+                        </div>
+                        <div class="absolute inset-0 bg-primary-600 bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300 rounded-xl"></div>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="300" class="group relative bg-white dark:bg-gray-900 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-gray-700">
+                        <div class="aspect-w-16 aspect-h-10 bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-900 dark:to-purple-800 p-6">
+                            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md h-full flex items-center justify-center">
+                                <span class="text-lg font-semibold text-gray-600 dark:text-gray-300">Services</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Services Page</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Service listings with detailed descriptions</p>
+                        </div>
+                        <div class="absolute inset-0 bg-primary-600 bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300 rounded-xl"></div>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="400" class="group relative bg-white dark:bg-gray-900 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-gray-700">
+                        <div class="aspect-w-16 aspect-h-10 bg-gradient-to-br from-orange-100 to-orange-200 dark:from-orange-900 dark:to-orange-800 p-6">
+                            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md h-full flex items-center justify-center">
+                                <span class="text-lg font-semibold text-gray-600 dark:text-gray-300">Portfolio</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Portfolio Gallery</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Showcase your work with style</p>
+                        </div>
+                        <div class="absolute inset-0 bg-primary-600 bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300 rounded-xl"></div>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="500" class="group relative bg-white dark:bg-gray-900 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-gray-700">
+                        <div class="aspect-w-16 aspect-h-10 bg-gradient-to-br from-red-100 to-red-200 dark:from-red-900 dark:to-red-800 p-6">
+                            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md h-full flex items-center justify-center">
+                                <span class="text-lg font-semibold text-gray-600 dark:text-gray-300">Blog</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Blog & News</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Article layouts and blog posts</p>
+                        </div>
+                        <div class="absolute inset-0 bg-primary-600 bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300 rounded-xl"></div>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="600" class="group relative bg-white dark:bg-gray-900 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-gray-700">
+                        <div class="aspect-w-16 aspect-h-10 bg-gradient-to-br from-indigo-100 to-indigo-200 dark:from-indigo-900 dark:to-indigo-800 p-6">
+                            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md h-full flex items-center justify-center">
+                                <span class="text-lg font-semibold text-gray-600 dark:text-gray-300">Contact</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Contact Form</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Professional contact page with forms</p>
+                        </div>
+                        <div class="absolute inset-0 bg-primary-600 bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300 rounded-xl"></div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <p data-aos="fade-up" class="text-gray-600 dark:text-gray-400 mb-6">
+                        Plus 6 more pages: Pricing, Team, FAQ, Privacy Policy, Terms of Service, and 404 Error
+                    </p>
+                    <a href="#download" data-aos="fade-up" data-aos-delay="100" class="inline-flex items-center bg-gradient-to-r from-primary-600 to-primary-700 text-white px-8 py-3 rounded-xl font-semibold hover:from-primary-700 hover:to-primary-800 transition-all shadow-lg">
+                        View All Pages
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-24 bg-white dark:bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 data-aos="fade-up" class="text-3xl md:text-5xl font-bold font-display text-gray-900 dark:text-white mb-6">
+                        Simple, Fair <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-primary-700">Pricing</span>
+                    </h2>
+                    <p data-aos="fade-up" data-aos-delay="100" class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                        One-time purchase. Lifetime access. No subscriptions or hidden fees.
+                    </p>
+                </div>
+                
+                <div class="flex flex-col lg:flex-row justify-center items-center gap-8 max-w-5xl mx-auto">
+                    <!-- Standard Plan -->
+                    <div data-aos="fade-up" data-aos-delay="100" class="w-full max-w-md bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-2xl transition-all duration-300">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Standard License</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-6">Perfect for personal projects</p>
+                            <div class="flex items-center justify-center mb-6">
+                                <span class="text-5xl font-bold text-gray-900 dark:text-white">$79</span>
+                                <span class="text-gray-500 dark:text-gray-400 ml-2">one-time</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                12+ Premium Pages
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                50+ Components
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Complete Documentation
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                6 Months Support
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Lifetime Updates
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Personal Use License
+                            </li>
+                        </ul>
+                        
+                        <button class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 py-3 rounded-xl font-semibold hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+                            Choose Standard
+                        </button>
+                    </div>
+                    
+                    <!-- Pro Plan - Featured -->
+                    <div data-aos="fade-up" data-aos-delay="200" class="w-full max-w-md bg-gradient-to-br from-primary-500 to-primary-600 p-8 rounded-2xl shadow-2xl border-2 border-primary-500 hover:shadow-3xl transition-all duration-300 transform lg:scale-105 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                            <span class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg">
+                                MOST POPULAR
+                            </span>
+                        </div>
+                        
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-white mb-2">Extended License</h3>
+                            <p class="text-primary-100 mb-6">Best for client projects</p>
+                            <div class="flex items-center justify-center mb-6">
+                                <span class="text-5xl font-bold text-white">$149</span>
+                                <span class="text-primary-200 ml-2">one-time</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center text-primary-100">
+                                <svg class="w-5 h-5 text-white mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Everything in Standard
+                            </li>
+                            <li class="flex items-center text-primary-100">
+                                <svg class="w-5 h-5 text-white mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Sketch & Figma Files
+                            </li>
+                            <li class="flex items-center text-primary-100">
+                                <svg class="w-5 h-5 text-white mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Priority Support
+                            </li>
+                            <li class="flex items-center text-primary-100">
+                                <svg class="w-5 h-5 text-white mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Commercial Use License
+                            </li>
+                            <li class="flex items-center text-primary-100">
+                                <svg class="w-5 h-5 text-white mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Use for Client Work
+                            </li>
+                            <li class="flex items-center text-primary-100">
+                                <svg class="w-5 h-5 text-white mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Premium Support
+                            </li>
+                        </ul>
+                        
+                        <button class="w-full bg-white text-primary-600 py-3 rounded-xl font-semibold hover:bg-gray-50 transition-all shadow-lg">
+                            Choose Extended
+                        </button>
+                    </div>
+                    
+                    <!-- Enterprise Plan -->
+                    <div data-aos="fade-up" data-aos-delay="300" class="w-full max-w-md bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-2xl transition-all duration-300">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Enterprise</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-6">For agencies and teams</p>
+                            <div class="flex items-center justify-center mb-6">
+                                <span class="text-5xl font-bold text-gray-900 dark:text-white">$299</span>
+                                <span class="text-gray-500 dark:text-gray-400 ml-2">one-time</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Everything in Extended
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Multi-Site License
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                White-Label Rights
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Custom Consultation
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Dedicated Support
+                            </li>
+                            <li class="flex items-center text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Team License (5 devs)
+                            </li>
+                        </ul>
+                        
+                        <button class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 py-3 rounded-xl font-semibold hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+                            Choose Enterprise
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-16">
+                    <div data-aos="fade-up" class="inline-flex items-center bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-6 py-3 rounded-full mb-6">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        30-day money-back guarantee on all plans
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Questions about licensing? <a href="mailto:support@nexuspro.com" class="text-primary-600 dark:text-primary-400 hover:underline">Contact our team</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-24 bg-gray-50 dark:bg-gray-800">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 data-aos="fade-up" class="text-3xl md:text-5xl font-bold font-display text-gray-900 dark:text-white mb-6">
+                        Loved by <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-primary-700">Thousands</span>
+                    </h2>
+                    <p data-aos="fade-up" data-aos-delay="100" class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                        See what developers and agencies are saying about Nexus Pro.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                    <div data-aos="fade-up" data-aos-delay="100" class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-2xl transition-all duration-300">
+                        <div class="flex items-center mb-6">
+                            <img class="w-12 h-12 rounded-full mr-4" src="https://i.pravatar.cc/150?u=sarah.dayan" alt="Sarah Dayan">
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-white">Sarah Dayan</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Senior Frontend Developer</p>
+                            </div>
+                        </div>
+                        <div class="flex text-yellow-400 mb-4">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">"Nexus Pro saved me weeks of development time. The code quality is exceptional and the design is modern and professional. Highly recommended!"</p>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="200" class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-2xl transition-all duration-300">
+                        <div class="flex items-center mb-6">
+                            <img class="w-12 h-12 rounded-full mr-4" src="https://i.pravatar.cc/150?u=john.doe" alt="John Doe">
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-white">John Doe</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Agency Owner</p>
+                            </div>
+                        </div>
+                        <div class="flex text-yellow-400 mb-4">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">"We've used Nexus Pro for multiple client projects. The clients love the design and we love how easy it is to customize. Worth every penny!"</p>
+                    </div>
+                    
+                    <div data-aos="fade-up" data-aos-delay="300" class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-2xl transition-all duration-300">
+                        <div class="flex items-center mb-6">
+                            <img class="w-12 h-12 rounded-full mr-4" src="https://i.pravatar.cc/150?u=jane.smith" alt="Jane Smith">
+                            <div>
+                                <h4 class="font-bold text-gray-900 dark:text-white">Jane Smith</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Startup Founder</p>
+                            </div>
+                        </div>
+                        <div class="flex text-yellow-400 mb-4">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">"As a non-technical founder, I needed something that looked professional and was easy to launch. Nexus Pro delivered exactly that!"</p>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <div data-aos="fade-up" class="inline-flex items-center space-x-8 text-gray-600 dark:text-gray-400">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gray-900 dark:text-white">4.9/5</div>
+                            <div class="text-sm">Average Rating</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gray-900 dark:text-white">2,000+</div>
+                            <div class="text-sm">Happy Customers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gray-900 dark:text-white">50+</div>
+                            <div class="text-sm">Countries</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-24 bg-white dark:bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 data-aos="fade-up" class="text-3xl md:text-5xl font-bold font-display text-gray-900 dark:text-white mb-6">
+                        Frequently Asked <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-primary-700">Questions</span>
+                    </h2>
+                    <p data-aos="fade-up" data-aos-delay="100" class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                        Everything you need to know about Nexus Pro template collection.
+                    </p>
+                </div>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div x-data="{ openFaq: 0 }" class="space-y-6">
+                        <div data-aos="fade-up" data-aos-delay="100" class="bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+                            <button @click="openFaq = openFaq === 0 ? -1 : 0" class="w-full flex justify-between items-center p-6 text-left">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white">What's included in the template package?</h3>
+                                <svg class="w-6 h-6 text-gray-500 transform transition-transform" :class="{ 'rotate-180': openFaq === 0 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div x-show="openFaq === 0" x-transition class="px-6 pb-6">
+                                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    You get 12+ fully responsive HTML pages, 50+ reusable components, complete documentation, Sketch & Figma design files, custom icons, and lifetime updates. Everything is production-ready and well-documented.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div data-aos="fade-up" data-aos-delay="200" class="bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+                            <button @click="openFaq = openFaq === 1 ? -1 : 1" class="w-full flex justify-between items-center p-6 text-left">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Do I need any technical skills to use this?</h3>
+                                <svg class="w-6 h-6 text-gray-500 transform transition-transform" :class="{ 'rotate-180': openFaq === 1 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div x-show="openFaq === 1" x-transition class="px-6 pb-6">
+                                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    Basic HTML/CSS knowledge is helpful but not required. The templates are built with clean, semantic HTML and Tailwind CSS. Comprehensive documentation and video tutorials are included to help you get started quickly.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div data-aos="fade-up" data-aos-delay="300" class="bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+                            <button @click="openFaq = openFaq === 2 ? -1 : 2" class="w-full flex justify-between items-center p-6 text-left">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Can I use this for client projects?</h3>
+                                <svg class="w-6 h-6 text-gray-500 transform transition-transform" :class="{ 'rotate-180': openFaq === 2 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div x-show="openFaq === 2" x-transition class="px-6 pb-6">
+                                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    Yes! With the Extended License ($149), you can use Nexus Pro for unlimited client projects. The Enterprise License ($299) includes additional benefits like multi-site usage and white-label rights.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div data-aos="fade-up" data-aos-delay="400" class="bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+                            <button @click="openFaq = openFaq === 3 ? -1 : 3" class="w-full flex justify-between items-center p-6 text-left">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white">How often do you release updates?</h3>
+                                <svg class="w-6 h-6 text-gray-500 transform transition-transform" :class="{ 'rotate-180': openFaq === 3 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div x-show="openFaq === 3" x-transition class="px-6 pb-6">
+                                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    We release updates regularly with new components, pages, and improvements. All updates are free for life once you purchase. You'll be notified via email when new updates are available.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div data-aos="fade-up" data-aos-delay="500" class="bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+                            <button @click="openFaq = openFaq === 4 ? -1 : 4" class="w-full flex justify-between items-center p-6 text-left">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white">What if I'm not satisfied with my purchase?</h3>
+                                <svg class="w-6 h-6 text-gray-500 transform transition-transform" :class="{ 'rotate-180': openFaq === 4 }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div x-show="openFaq === 4" x-transition class="px-6 pb-6">
+                                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    We offer a 30-day money-back guarantee. If you're not completely satisfied with Nexus Pro, contact our support team within 30 days for a full refund, no questions asked.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="download" class="relative py-24 bg-gradient-to-br from-primary-600 via-primary-700 to-primary-800 overflow-hidden">
+            <!-- Background Elements -->
+            <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-white bg-opacity-10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-white bg-opacity-10 rounded-full blur-3xl"></div>
+            
+            <div class="relative container mx-auto px-6 text-center">
+                <h2 data-aos="fade-up" class="text-3xl md:text-5xl lg:text-6xl font-bold font-display text-white mb-6 leading-tight">
+                    Ready to Build Something <br class="hidden md:block">
+                    <span class="text-yellow-300">Amazing?</span>
+                </h2>
+                
+                <p data-aos="fade-up" data-aos-delay="100" class="text-xl md:text-2xl text-primary-100 mb-12 max-w-4xl mx-auto leading-relaxed">
+                    Join thousands of developers and agencies who have already transformed their workflow with Nexus Pro. Start building professional websites in minutes, not weeks.
+                </p>
+                
+                <div data-aos="fade-up" data-aos-delay="200" class="flex flex-col sm:flex-row justify-center gap-6 mb-16">
+                    <a href="#" class="bg-white text-primary-700 px-8 py-4 rounded-xl text-lg font-bold hover:bg-gray-50 transition-all shadow-2xl hover:shadow-3xl transform hover:scale-105 flex items-center justify-center">
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Download Now - $149
+                    </a>
+                    <a href="#demo" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl text-lg font-bold hover:bg-white hover:text-primary-700 transition-all flex items-center justify-center">
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1.586a1 1 0 01.707.293l2.414 2.414a1 1 0 00.707.293H15M9 10V9a2 2 0 012-2h2a2 2 0 012 2v1m-6 0V9a2 2 0 012-2h2a2 2 0 012 2v1"></path>
+                        </svg>
+                        View Live Demo
+                    </a>
+                </div>
+                
+                <div data-aos="fade-up" data-aos-delay="300" class="flex flex-wrap justify-center items-center gap-8 text-primary-200">
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        30-Day Money Back Guarantee
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Instant Download
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Lifetime Updates
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="py-20 bg-gray-50 dark:bg-gray-950">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <img class="w-20 h-20 rounded-full mx-auto mb-4" src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Avatar of Sarah Dayan">
+                    <p class="text-xl md:text-2xl font-medium text-gray-800 dark:text-gray-200">"The quality of this toolkit is phenomenal. The documentation is clear, the code is clean, and it's saved my team weeks of work. This is the new standard for professional templates."</p>
+                    <div class="mt-6">
+                        <p class="font-bold text-gray-900 dark:text-white">Sarah Dayan</p>
+                        <p class="text-gray-600 dark:text-gray-400">Lead Developer, Tech Solutions Inc.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta" class="bg-blue-700">
+            <div class="container mx-auto px-6 py-20 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Launch a Website You're Proud Of</h2>
+                <p class="text-blue-200 text-lg mb-8 max-w-2xl mx-auto">Stop worrying about design and development. Get the Quantum toolkit and focus on what matters most: your business.</p>
+                <a href="#" class="bg-white text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition shadow-lg">Get Quantum Toolkit - $79</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-black text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">N</span>
+                        </div>
+                        <span class="text-2xl font-bold font-display">Nexus Pro</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        Professional website templates for the modern web. Built with the latest technologies and best practices.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.333 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-12C24.007 5.367 18.641.001.001 12.017z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Product</h4>
+                    <ul class="space-y-3">
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition">About</a></li>
+                        <li><a href="pages/services.html" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="pages/portfolio.html" class="text-gray-400 hover:text-white transition">Portfolio</a></li>
+                        <li><a href="pages/contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Changelog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Video Tutorials</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Community</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Live Chat</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="pages/privacy.html" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="pages/terms.html" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">License Agreement</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Refund Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">
+                    &copy; 2025 Nexus Pro. All rights reserved. Built with passion for the modern web.
+                </p>
+                <div class="flex items-center space-x-6 text-gray-400">
+                    <span class="flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                        Made with care
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="javascript/main.js"></script>
+
+</body>
+</html>
